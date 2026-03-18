@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>HireHub – My Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+</head>
+<body class="dash-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">H</div>
+      <span>HireHub</span>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">AZ</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role">🎓 Student</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="jobs.html"      class="nav-item"><span class="nav-icon">💼</span> Browse Jobs</a>
+      <a href="#"              class="nav-item"><span class="nav-icon">📋</span> My Applications</a>
+      <a href="profile.html"   class="nav-item active"><span class="nav-icon">👤</span> My Profile</a>
+      <a href="#"              class="nav-item"><span class="nav-icon">📄</span> My Resume</a>
+      <a href="#"              class="nav-item"><span class="nav-icon">🔔</span> Notifications</a>
+      <a href="#"              class="nav-item"><span class="nav-icon">⭐</span> Saved Jobs</a>
+    </nav>
+    <a href="#" class="sidebar-logout" onclick="logout()"><span>🚪</span> Logout</a>
+  </aside>
+
+  <main class="dash-main">
+
+    <header class="dash-header">
+      <div class="dash-header-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <div>
+          <h1 class="dash-title">My Profile</h1>
+          <p class="dash-subtitle">Keep your profile updated to get better job matches</p>
+        </div>
+      </div>
+      <div class="dash-header-right">
+        <button class="btn-save-header" onclick="saveProfile()" id="saveBtn">
+          💾 Save Changes
+        </button>
+        <div class="header-avatar" id="headerAvatar">AZ</div>
+      </div>
+    </header>
+
+    <div class="profile-alert" id="profileAlert" style="display:none"></div>
+
+    <div class="profile-layout">
+
+      <div class="profile-left">
+
+        <div class="pcard avatar-card">
+          <div class="avatar-circle" id="avatarCircle">AZ</div>
+          <div class="avatar-name"  id="avatarName">Loading...</div>
+          <div class="avatar-role">🎓 Student · FAST NUCES</div>
+          <div class="avatar-dept"  id="avatarDept">Data Science</div>
+
+          <div class="completion-wrap">
+            <div class="completion-label">
+              Profile Completion
+              <span class="completion-pct" id="completionPct">0%</span>
+            </div>
+            <div class="completion-bar">
+              <div class="completion-fill" id="completionFill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="avatar-tags" id="avatarTags">
+
+          </div>
+        </div>
+
+        <div class="pcard quick-stats">
+          <div class="qs-title">Quick Stats</div>
+          <div class="qs-item">
+            <span class="qs-icon">📨</span>
+            <span class="qs-label">Applications</span>
+            <span class="qs-val" id="statApps">0</span>
+          </div>
+          <div class="qs-item">
+            <span class="qs-icon">⭐</span>
+            <span class="qs-label">Shortlisted</span>
+            <span class="qs-val" id="statShortlisted">0</span>
+          </div>
+          <div class="qs-item">
+            <span class="qs-icon">🔍</span>
+            <span class="qs-label">Jobs Matched</span>
+            <span class="qs-val" id="statMatched">0</span>
+          </div>
+          <div class="qs-item">
+            <span class="qs-icon">👁</span>
+            <span class="qs-label">Profile Views</span>
+            <span class="qs-val">12</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="profile-right">
+
+        <div class="profile-tabs">
+          <button class="ptab active" onclick="switchTab('basic', this)">👤 Basic Info</button>
+          <button class="ptab" onclick="switchTab('academic', this)">🎓 Academic</button>
+          <button class="ptab" onclick="switchTab('skills', this)">💡 Skills</button>
+          <button class="ptab" onclick="switchTab('resume', this)">📄 Resume</button>
+        </div>
+
+        <div class="ptab-content active" id="tab-basic">
+          <div class="pcard">
+            <div class="pcard-title">Basic Information</div>
+            <div class="pcard-subtitle">Your personal details visible to employers</div>
+
+            <div class="pform-row">
+              <div class="pform-group">
+                <label class="pform-label">Full Name *</label>
+                <input type="text" class="pform-input" id="pfName" placeholder="Muhammad Adnan Zaka" />
+              </div>
+              <div class="pform-group">
+                <label class="pform-label">Email Address</label>
+                <input type="email" class="pform-input" id="pfEmail" placeholder="adnan@nu.edu.pk" disabled />
+                <span class="pform-hint">Email cannot be changed</span>
+              </div>
+            </div>
+
+            <div class="pform-row">
+              <div class="pform-group">
+                <label class="pform-label">Phone Number</label>
+                <input type="tel" class="pform-input" id="pfPhone" placeholder="+92 300 1234567" />
+              </div>
+              <div class="pform-group">
+                <label class="pform-label">Portfolio / GitHub URL</label>
+                <input type="url" class="pform-input" id="pfPortfolio" placeholder="github.com/yourusername" />
+              </div>
+            </div>
+
+            <div class="pform-group full-width">
+              <label class="pform-label">About Me / Bio</label>
+              <textarea class="pform-input pform-textarea" id="pfBio" rows="4"
+                placeholder="Write a short description about yourself, your interests and career goals..."></textarea>
+              <span class="pform-hint">Max 500 characters · <span id="bioCount">0</span>/500</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="ptab-content" id="tab-academic">
+          <div class="pcard">
+            <div class="pcard-title">Academic Information</div>
+            <div class="pcard-subtitle">Your university details for employer matching</div>
+
+            <div class="pform-row">
+              <div class="pform-group">
+                <label class="pform-label">Roll Number</label>
+                <input type="text" class="pform-input" id="pfRoll" placeholder="24i-2537" />
+              </div>
+              <div class="pform-group">
+                <label class="pform-label">CGPA</label>
+                <input type="number" class="pform-input" id="pfCgpa" placeholder="e.g. 3.5" step="0.01" min="0" max="4.0" />
+              </div>
+            </div>
+
+            <div class="pform-row">
+              <div class="pform-group">
+                <label class="pform-label">Department *</label>
+                <select class="pform-input" id="pfDept">
+                  <option value="">Select your department</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Data Science">Data Science</option>
+                  <option value="Software Engineering">Software Engineering</option>
+                  <option value="Business Administration">Business Administration</option>
+                  <option value="Electrical Engineering">Electrical Engineering</option>
+                  <option value="Mechanical Engineering">Mechanical Engineering</option>
+                </select>
+              </div>
+              <div class="pform-group">
+                <label class="pform-label">Year of Study *</label>
+                <select class="pform-input" id="pfYear">
+                  <option value="">Select year</option>
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                  <option value="4th Year">4th Year</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pform-group full-width">
+              <label class="pform-label">University</label>
+              <input type="text" class="pform-input" value="FAST NUCES" disabled />
+              <span class="pform-hint">Verified university — cannot be changed</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="ptab-content" id="tab-skills">
+          <div class="pcard">
+            <div class="pcard-title">Skills & Expertise</div>
+            <div class="pcard-subtitle">Add skills to get matched with relevant jobs</div>
+
+            <div class="skill-input-wrap">
+              <input type="text" class="pform-input" id="skillInput"
+                placeholder="Type a skill and press Enter (e.g. Python, JavaScript, SQL...)"
+                onkeydown="handleSkillInput(event)" />
+              <button class="btn-add-skill" onclick="addSkillFromInput()">+ Add</button>
+            </div>
+
+            <div class="skills-container" id="skillsContainer">
+
+            </div>
+            <span class="pform-hint" id="skillsCount">0 skills added</span>
+
+            <div class="suggested-skills">
+              <div class="suggested-title">Suggested for your department:</div>
+              <div class="suggested-tags" id="suggestedTags">
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="ptab-content" id="tab-resume">
+          <div class="pcard">
+            <div class="pcard-title">Resume / CV</div>
+            <div class="pcard-subtitle">Upload your resume so employers can download it</div>
+
+            <div class="resume-status" id="resumeStatus">
+              <div class="resume-icon">📄</div>
+              <div class="resume-info">
+                <div class="resume-name" id="resumeName">No resume uploaded yet</div>
+                <div class="resume-hint">Upload a PDF file, max 5MB</div>
+              </div>
+              <button class="btn-remove-resume" id="removeResumeBtn" onclick="removeResume()" style="display:none">✕ Remove</button>
+            </div>
+
+            <div class="upload-area" id="uploadArea"
+              onclick="document.getElementById('resumeFile').click()"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleDrop(event)">
+              <div class="upload-icon">📤</div>
+              <div class="upload-text">Click to upload or drag & drop your resume</div>
+              <div class="upload-hint">PDF files only · Maximum 5MB</div>
+              <input type="file" id="resumeFile" accept=".pdf" style="display:none" onchange="handleFileSelect(event)" />
+            </div>
+
+            <div class="resume-tips">
+              <div class="tips-title">💡 Resume Tips</div>
+              <div class="tip-item">✅ Keep it to 1 page for internships</div>
+              <div class="tip-item">✅ Include your CGPA if it's above 3.0</div>
+              <div class="tip-item">✅ Add relevant projects and GitHub links</div>
+              <div class="tip-item">✅ Use a clean, professional format</div>
+              <div class="tip-item">✅ Save as PDF before uploading</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-save-bar">
+          <span class="save-hint" id="saveHint"></span>
+          <button class="btn-save-main" onclick="saveProfile()" id="saveBtnBottom">
+            💾 Save Profile
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

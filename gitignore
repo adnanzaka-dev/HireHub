@@ -1,0 +1,23 @@
+# ==========================
+# HireHub — .gitignore
+# ==========================
+
+# Environment variables — NEVER upload these!
+.env
+.env.local
+.env.production
+
+# Node modules — too large to upload, reinstall with npm install
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor folders
+.vscode/
+.idea/

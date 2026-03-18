@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>HireHub – Smart Campus Recruitment</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-0">
+      <a class="navbar-brand" href="index.html">
+        <div class="brand-logo">H</div>
+        HireHub
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link nav-active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="jobs.html">Jobs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Companies</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">For Employers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="register.html" class="btn-nav-register">Register</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="announce-bar">
+    🎉 &nbsp; <strong>Spring 2026 Recruitment Drive</strong> is now live — 200+ new jobs posted this week!
+    <a href="jobs.html">Browse Now →</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg-circle circle-1"></div>
+    <div class="hero-bg-circle circle-2"></div>
+    <div class="hero-content">
+      <div class="hero-tag">🎓 FAST NUCES · Campus Recruitment Platform</div>
+      <h1>
+        Your Career Starts<br>
+        on <span class="highlight">Campus</span>
+      </h1>
+      <p class="hero-lead">
+        HireHub connects FAST NUCES students with top employers — apply for internships,
+        part-time roles, and full-time positions tailored to your department and skills.
+      </p>
+      <p class="hero-sub">No more job boards. No more cold emails. One platform, all opportunities.</p>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by job title, skill, or company..." />
+        <select id="deptFilter">
+          <option value="">All Departments</option>
+          <option>Computer Science</option>
+          <option>Data Science</option>
+          <option>Software Engineering</option>
+          <option>Business Administration</option>
+          <option>Electrical Engineering</option>
+          <option>Mechanical Engineering</option>
+        </select>
+        <button class="btn-search" onclick="handleSearch()">🔍 Search</button>
+      </div>
+
+      <div class="hero-btns">
+        <a href="jobs.html" class="btn-dark-hero">📋 Explore Jobs</a>
+        <a href="register.html" class="btn-light-hero">📝 Post a Job</a>
+      </div>
+
+      <p class="trust-line">✅ Free for students &nbsp;·&nbsp; ✅ Verified employers only &nbsp;·&nbsp; ✅ 10,000+ students already joined</p>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="row g-0 text-center align-items-center">
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Active Jobs</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Partner Companies</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-num">10,000+</div>
+        <div class="stat-label">Students Registered</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-num">95%</div>
+        <div class="stat-label">Placement Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Featured Jobs</h2>
+        <p class="section-desc">Hand-picked opportunities from top campus recruiters</p>
+      </div>
+      <a href="jobs.html" class="section-link">View All Jobs →</a>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="job-card">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="company-logo">SL</div>
+            <span class="badge-new">NEW</span>
+          </div>
+          <div class="job-title">Frontend Developer Intern</div>
+          <div class="job-company">Systems Limited · Lahore</div>
+          <div class="job-meta">📅 Deadline: March 30, 2026 &nbsp;·&nbsp; 💰 Paid</div>
+          <div class="job-tags">
+            <span class="tag">Internship</span>
+            <span class="tag">HTML/CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <a href="login.html" class="btn-apply">Apply Now →</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="job-card featured">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="company-logo">NT</div>
+            <span class="badge-hot">🔥 HOT</span>
+          </div>
+          <div class="job-title">Data Analyst – Part Time</div>
+          <div class="job-company">NetSol Technologies · Lahore</div>
+          <div class="job-meta">📅 Deadline: April 5, 2026 &nbsp;·&nbsp; 💰 PKR 25,000/mo</div>
+          <div class="job-tags">
+            <span class="tag">Part-time</span>
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+          </div>
+          <a href="login.html" class="btn-apply">Apply Now →</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="job-card">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="company-logo">AR</div>
+            <span class="badge-open">OPEN</span>
+          </div>
+          <div class="job-title">Backend Developer Intern</div>
+          <div class="job-company">Arbisoft · Remote</div>
+          <div class="job-meta">📅 Deadline: April 10, 2026 &nbsp;·&nbsp; 💰 Paid</div>
+          <div class="job-tags">
+            <span class="tag">Internship</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">MongoDB</span>
+          </div>
+          <a href="login.html" class="btn-apply">Apply Now →</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="job-card">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="company-logo">TG</div>
+            <span class="badge-new">NEW</span>
+          </div>
+          <div class="job-title">Business Analyst Trainee</div>
+          <div class="job-company">TRG Pakistan · Karachi</div>
+          <div class="job-meta">📅 Deadline: April 15, 2026 &nbsp;·&nbsp; 💰 Stipend</div>
+          <div class="job-tags">
+            <span class="tag">Full-time</span>
+            <span class="tag">Excel</span>
+            <span class="tag">Research</span>
+          </div>
+          <a href="login.html" class="btn-apply">Apply Now →</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="job-card">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="company-logo">PF</div>
+            <span class="badge-hot">🔥 HOT</span>
+          </div>
+          <div class="job-title">UI/UX Design Intern</div>
+          <div class="job-company">Programmers Force · Lahore</div>
+          <div class="job-meta">📅 Deadline: March 28, 2026 &nbsp;·&nbsp; 💰 Paid</div>
+          <div class="job-tags">
+            <span class="tag">Internship</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Design</span>
+          </div>
+          <a href="login.html" class="btn-apply">Apply Now →</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="job-card">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="company-logo">VD</div>
+            <span class="badge-open">OPEN</span>
+          </div>
+          <div class="job-title">Software Engineer – Fresh</div>
+          <div class="job-company">Venturedive · Islamabad</div>
+          <div class="job-meta">📅 Deadline: April 20, 2026 &nbsp;·&nbsp; 💰 Market Rate</div>
+          <div class="job-tags">
+            <span class="tag">Full-time</span>
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+          </div>
+          <a href="login.html" class="btn-apply">Apply Now →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="how-section">
+    <div class="text-center mb-5">
+      <h2 class="section-title">How HireHub Works</h2>
+      <p class="section-desc">From sign-up to job offer in 4 simple steps</p>
+    </div>
+    <div class="row justify-content-center align-items-start g-4">
+      <div class="col-6 col-md-3">
+        <div class="step-box">
+          <div class="step-num">01</div>
+          <div class="step-icon">👤</div>
+          <div class="step-title">Create Your Profile</div>
+          <p class="step-desc">Add your skills, CGPA, department and upload your resume to build your campus CV</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="step-box">
+          <div class="step-num">02</div>
+          <div class="step-icon">🔍</div>
+          <div class="step-title">Discover Matched Jobs</div>
+          <p class="step-desc">Browse jobs filtered to your department and skill set — no irrelevant listings</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="step-box">
+          <div class="step-num">03</div>
+          <div class="step-icon">📨</div>
+          <div class="step-title">Apply in One Click</div>
+          <p class="step-desc">Submit applications instantly using your saved profile and resume — no forms to refill</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="step-box">
+          <div class="step-num">04</div>
+          <div class="step-icon">🏆</div>
+          <div class="step-title">Track & Get Hired</div>
+          <p class="step-desc">Monitor every application in real time and receive interview invites directly on HireHub</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Browse by Category</h2>
+        <p class="section-desc">Find jobs relevant to your field of study</p>
+      </div>
+      <a href="jobs.html" class="section-link">All Categories →</a>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <a class="cat-card" href="jobs.html">
+          <div><div class="cat-name">💻 Software Development</div><div class="cat-count">142 open positions</div></div>
+          <span class="cat-arrow">→</span>
+        </a>
+        <a class="cat-card" href="jobs.html">
+          <div><div class="cat-name">📊 Data Science & Analytics</div><div class="cat-count">87 open positions</div></div>
+          <span class="cat-arrow">→</span>
+        </a>
+        <a class="cat-card" href="jobs.html">
+          <div><div class="cat-name">🎨 UI/UX & Product Design</div><div class="cat-count">54 open positions</div></div>
+          <span class="cat-arrow">→</span>
+        </a>
+      </div>
+      <div class="col-md-6">
+        <a class="cat-card" href="jobs.html">
+          <div><div class="cat-name">📈 Business & Management</div><div class="cat-count">98 open positions</div></div>
+          <span class="cat-arrow">→</span>
+        </a>
+        <a class="cat-card" href="jobs.html">
+          <div><div class="cat-name">🔒 Cybersecurity</div><div class="cat-count">33 open positions</div></div>
+          <span class="cat-arrow">→</span>
+        </a>
+        <a class="cat-card" href="jobs.html">
+          <div><div class="cat-name">☁️ Cloud & DevOps</div><div class="cat-count">61 open positions</div></div>
+          <span class="cat-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-inner">
+      <h2>Ready to Launch<br>Your Career?</h2>
+      <p>Join 10,000+ FAST NUCES students who found their first job through HireHub. It's completely free for students — sign up in under 2 minutes.</p>
+      <div class="cta-btns">
+        <a href="register.html" class="btn-cta-white">Create Free Account</a>
+        <a href="jobs.html" class="btn-cta-outline">Browse All Jobs</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="row align-items-center">
+      <div class="col-md-4 mb-3 mb-md-0">
+        <div class="footer-brand">HireHub</div>
+        <div class="footer-tagline">Smart Campus Recruitment System<br>FAST NUCES · Spring 2026</div>
+      </div>
+      <div class="col-md-4 text-center mb-3 mb-md-0">
+        <a href="#" class="footer-link">About</a>
+        <a href="#" class="footer-link">Contacts</a>
+        <a href="#" class="footer-link">Privacy</a>
+        <a href="#" class="footer-link">Terms</a>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <div class="footer-copy">© 2026 HireHub · All Rights Reserved</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

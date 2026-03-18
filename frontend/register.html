@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>HireHub – Create Account</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-left">
+    <a href="index.html" class="auth-brand">
+      <div class="brand-logo">H</div>
+      HireHub
+    </a>
+    <div class="auth-left-content">
+      <div class="auth-left-tag">JOIN TODAY</div>
+      <h2 class="auth-left-title">Start your campus career journey for free.</h2>
+      <p class="auth-left-sub">Create your profile once, apply to hundreds of jobs with a single click.</p>
+      <div class="auth-perks">
+        <div class="perk-item">✅ Free forever for students</div>
+        <div class="perk-item">✅ Verified campus employers only</div>
+        <div class="perk-item">✅ Real-time application tracking</div>
+        <div class="perk-item">✅ Smart job matching by department</div>
+      </div>
+    </div>
+    <div class="auth-left-footer">FAST NUCES · Spring 2026 · CS2004 Project</div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-card">
+
+      <div class="role-toggle">
+        <button class="role-btn active" onclick="setRole('student', this)">🎓 Student</button>
+        <button class="role-btn" onclick="setRole('employer', this)">🏢 Employer</button>
+      </div>
+
+      <h3 class="auth-title">Create Account</h3>
+      <p class="auth-subtitle">Fill in your details to get started</p>
+
+      <div class="auth-error" id="registerError" style="display:none"></div>
+
+      <div class="reg-steps">
+        <div class="reg-step active" id="step1dot">1</div>
+        <div class="reg-step-line"></div>
+        <div class="reg-step" id="step2dot">2</div>
+        <div class="reg-step-line"></div>
+        <div class="reg-step" id="step3dot">3</div>
+      </div>
+      <div class="reg-step-labels">
+        <span>Basic Info</span><span>Academic</span><span>Security</span>
+      </div>
+
+      <div id="regStep1">
+        <div class="form-group-custom">
+          <label class="form-label-custom">Full Name</label>
+          <input type="text" id="regName" class="form-input-custom" placeholder="Muhammad Adnan Zaka" />
+        </div>
+        <div class="form-group-custom">
+          <label class="form-label-custom">Email Address</label>
+          <input type="email" id="regEmail" class="form-input-custom" placeholder="your@nu.edu.pk" />
+        </div>
+        <div class="form-group-custom">
+          <label class="form-label-custom">Phone Number</label>
+          <input type="tel" id="regPhone" class="form-input-custom" placeholder="+92 300 1234567" />
+        </div>
+        <button class="btn-auth-primary" onclick="goStep(2)">Next: Academic Info →</button>
+      </div>
+
+      <div id="regStep2" style="display:none">
+        <div class="form-group-custom" id="rollField">
+          <label class="form-label-custom">Roll Number</label>
+          <input type="text" id="regRoll" class="form-input-custom" placeholder="24i-2537" />
+        </div>
+        <div class="form-group-custom" id="deptField">
+          <label class="form-label-custom">Department</label>
+          <select id="regDept" class="form-input-custom">
+            <option value="">Select your department</option>
+            <option>Computer Science</option>
+            <option>Data Science</option>
+            <option>Software Engineering</option>
+            <option>Business Administration</option>
+            <option>Electrical Engineering</option>
+            <option>Mechanical Engineering</option>
+          </select>
+        </div>
+        <div class="form-group-custom" id="yearField">
+          <label class="form-label-custom">Year of Study</label>
+          <select id="regYear" class="form-input-custom">
+            <option value="">Select year</option>
+            <option>1st Year</option><option>2nd Year</option>
+            <option>3rd Year</option><option>4th Year</option>
+          </select>
+        </div>
+        <div class="form-group-custom" id="cgpaField">
+          <label class="form-label-custom">CGPA (Optional)</label>
+          <input type="number" id="regCgpa" class="form-input-custom" placeholder="e.g. 3.5" step="0.01" min="0" max="4.0" />
+        </div>
+        <div class="form-group-custom" id="companyField" style="display:none">
+          <label class="form-label-custom">Company Name</label>
+          <input type="text" id="regCompany" class="form-input-custom" placeholder="e.g. Systems Limited" />
+        </div>
+        <div class="form-group-custom" id="industryField" style="display:none">
+          <label class="form-label-custom">Industry</label>
+          <select id="regIndustry" class="form-input-custom">
+            <option value="">Select industry</option>
+            <option>Information Technology</option>
+            <option>Finance & Banking</option>
+            <option>Telecom</option>
+            <option>E-Commerce</option>
+            <option>Healthcare</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn-auth-back" onclick="goStep(1)">← Back</button>
+          <button class="btn-auth-primary" style="flex:1" onclick="goStep(3)">Next: Set Password →</button>
+        </div>
+      </div>
+
+      <div id="regStep3" style="display:none">
+        <div class="form-group-custom">
+          <label class="form-label-custom">Create Password</label>
+          <div class="input-with-icon">
+            <input type="password" id="regPassword" class="form-input-custom" placeholder="Minimum 6 characters" oninput="checkPasswordStrength(this.value)" />
+            <button class="toggle-pw" onclick="togglePassword('regPassword', this)">👁</button>
+          </div>
+          <div class="pw-strength-bar"><div class="pw-strength-fill" id="pwStrengthFill"></div></div>
+          <div class="pw-strength-label" id="pwStrengthLabel"></div>
+        </div>
+        <div class="form-group-custom">
+          <label class="form-label-custom">Confirm Password</label>
+          <div class="input-with-icon">
+            <input type="password" id="regConfirm" class="form-input-custom" placeholder="Repeat your password" />
+            <button class="toggle-pw" onclick="togglePassword('regConfirm', this)">👁</button>
+          </div>
+        </div>
+        <div class="terms-row">
+          <label class="custom-check">
+            <input type="checkbox" id="termsCheck" />
+            <span class="checkmark"></span>
+            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </label>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn-auth-back" onclick="goStep(2)">← Back</button>
+          <button class="btn-auth-primary" style="flex:1" onclick="handleRegister()" id="registerBtn">Create Account 🎉</button>
+        </div>
+      </div>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Sign in →</a></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
